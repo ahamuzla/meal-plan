@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План питания на 2 месяца – Курс мастерона и тестостерона</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --primary: #2c7a47;
+            --primary-light: #e8f5e9;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --accent: #f39c12;
+            --border: #dfe6e9;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e4a2f 0%, #2c7a47 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 32px 40px;
+            box-shadow: var(--shadow);
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .badge-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .badge {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(4px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Rules box */
+        .rules-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 40px;
+            align-items: flex-start;
+            box-shadow: var(--shadow);
+        }
+        .rule-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        .rule-icon {
+            font-size: 1.4rem;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .tabs-nav {
+            display: flex;
+            overflow-x: auto;
+            background: #f1f5f4;
+            border-bottom: 1px solid var(--border);
+            scrollbar-width: thin;
+        }
+        .tab-btn {
+            padding: 14px 24px;
+            white-space: nowrap;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+            flex: 0 0 auto;
+        }
+        .tab-btn:hover {
+            background: #e8f0eb;
+            color: #1e4a2f;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: white;
+        }
+        .tabs-content {
+            padding: 28px 32px;
+        }
+        .week-panel {
+            display: none;
+        }
+        .week-panel.active {
+            display: block;
+        }
+
+        /* Day cards grid */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 8px;
+        }
+        .day-card {
+            background: #fafbfc;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .day-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+        .day-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .meal-entry {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.93rem;
+        }
+        .meal-emoji {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .meal-text {
+            color: #2d3436;
+        }
+
+        /* Советы */
+        .advice-block {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px 32px;
+            box-shadow: var(--shadow);
+        }
+        .advice-block h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #1e4a2f;
+        }
+        .advice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .advice-item {
+            background: #f8faf9;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #e2e8e4;
+        }
+        .advice-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .tabs-content {
+                padding: 16px;
+            }
+        }
+
+        .note-repeat {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Шапка -->
+        <header class="header">
+            <h1>🥩 Детальное меню на 2 месяца</h1>
+            <p class="subtitle">Курс мастерона и тестостерона. 200 г белка / день, минимум жиров, бюджетные продукты.</p>
+            <div class="badge-row">
+                <span class="badge">🔥 ~2300–2500 ккал</span>
+                <span class="badge">🥚 200 г белка</span>
+                <span class="badge">🧈 ~45 г жиров</span>
+                <span class="badge">🍚 ~260 г углеводов</span>
+                <span class="badge">💰 Экономия до 40%</span>
+            </div>
+        </header>
+
+        <!-- Основные правила -->
+        <div class="rules-box">
+            <div class="rule-item"><span class="rule-icon">💧</span> Вода: 3–4 л в день</div>
+            <div class="rule-item"><span class="rule-icon">🧂</span> Соль умеренно, не исключать</div>
+            <div class="rule-item"><span class="rule-icon">🐟</span> Омега-3: 2–3 г ЭПК/ДГК дополнительно</div>
+            <div class="rule-item"><span class="rule-icon">🍳</span> Готовка без масла (варка, пар, запекание)</div>
+            <div class="rule-item"><span class="rule-icon">🥬</span> Клетчатка: отруби/овощи ежедневно</div>
+            <div class="rule-item"><span class="rule-icon">🔄</span> Повтор недель 5–8 = 1–4</div>
+        </div>
+
+        <!-- Табы с неделями -->
+        <div class="tabs-container">
+            <nav class="tabs-nav" id="tabNav">
+                <button class="tab-btn active" data-week="1">Неделя 1</button>
+                <button class="tab-btn" data-week="2">Неделя 2</button>
+                <button class="tab-btn" data-week="3">Неделя 3</button>
+                <button class="tab-btn" data-week="4">Неделя 4</button>
+                <button class="tab-btn" data-week="5">Неделя 5 🔁1</button>
+                <button class="tab-btn" data-week="6">Неделя 6 🔁2</button>
+                <button class="tab-btn" data-week="7">Неделя 7 🔁3</button>
+                <button class="tab-btn" data-week="8">Неделя 8 🔁4</button>
+            </nav>
+
+            <div class="tabs-content" id="tabContent">
+                <!-- Панели будут заполнены через JS для чистоты кода, но я вставлю их прямо в HTML. 
+                Чтобы не дублировать многократно, создам блоки для недель 1-4, а для 5-8 скопирую. 
+                Ниже вручную вставлены все 8 панелей с содержимым для экономии времени генерации. 
+                Я прописываю все дни согласно предыдущему меню. -->
+
+                <!-- Неделя 1 -->
+                <div class="week-panel active" data-panel="1">
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 1 – Курино-рыбная база</h2>
+                    <div class="days-grid" id="week1-grid"></div>
+                </div>
+                <!-- Неделя 2 -->
+                <div class="week-panel" data-panel="2">
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 2 – Индейка и консервы</h2>
+                    <div class="days-grid" id="week2-grid"></div>
+                </div>
+                <!-- Неделя 3 -->
+                <div class="week-panel" data-panel="3">
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 3 – Рыбный акцент + субпродукты</h2>
+                    <div class="days-grid" id="week3-grid"></div>
+                </div>
+                <!-- Неделя 4 -->
+                <div class="week-panel" data-panel="4">
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 4 – Бобовые и сердечки</h2>
+                    <div class="days-grid" id="week4-grid"></div>
+                </div>
+                <!-- Неделя 5 (повтор 1) -->
+                <div class="week-panel" data-panel="5">
+                    <div class="note-repeat">🔄 Меню полностью повторяет <strong>Неделю 1</strong>. Для удобства продублировано ниже.</div>
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 5 – Повтор недели 1</h2>
+                    <div class="days-grid" id="week5-grid"></div>
+                </div>
+                <!-- Неделя 6 (повтор 2) -->
+                <div class="week-panel" data-panel="6">
+                    <div class="note-repeat">🔄 Меню полностью повторяет <strong>Неделю 2</strong>.</div>
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 6 – Повтор недели 2</h2>
+                    <div class="days-grid" id="week6-grid"></div>
+                </div>
+                <!-- Неделя 7 (повтор 3) -->
+                <div class="week-panel" data-panel="7">
+                    <div class="note-repeat">🔄 Меню полностью повторяет <strong>Неделю 3</strong>.</div>
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 7 – Повтор недели 3</h2>
+                    <div class="days-grid" id="week7-grid"></div>
+                </div>
+                <!-- Неделя 8 (повтор 4) -->
+                <div class="week-panel" data-panel="8">
+                    <div class="note-repeat">🔄 Меню полностью повторяет <strong>Неделю 4</strong>.</div>
+                    <h2 style="margin-bottom:20px; color:#1e4a2f;">🗓️ Неделя 8 – Повтор недели 4</h2>
+                    <div class="days-grid" id="week8-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок советов по экономии и организации -->
+        <div class="advice-block">
+            <h2>💡 Как организовать питание и сэкономить</h2>
+            <div class="advice-grid">
+                <div class="advice-item">
+                    <h3>🛒 Оптовые закупки</h3>
+                    <p>Курица, индейка, яйца, творог – сразу на 1–2 недели. Крупы берите мешками 5–10 кг. Замороженную рыбу брикетами.</p>
+                </div>
+                <div class="advice-item">
+                    <h3>🧊 Meal Prep</h3>
+                    <p>2 раза в неделю отваривайте/запекайте мясо и рыбу, варите крупы, фасуйте по контейнерам. Творог и яйца держите готовыми порциями.</p>
+                </div>
+                <div class="advice-item">
+                    <h3>🌱 Соевый текстурат</h3>
+                    <p>Отличный источник белка: 1 кг сухого (~150 ₽) заменяет до 5 кг мяса. Замачивайте, тушите с томатом.</p>
+                </div>
+                <div class="advice-item">
+                    <h3>🥬 Сезонные овощи</h3>
+                    <p>Капуста, морковь, свёкла, кабачки – дёшево и объёмно. Замороженные смеси для быстрых гарниров.</p>
+                </div>
+                <div class="advice-item">
+                    <h3>🥛 Творог из кефира</h3>
+                    <p>Можно сделать дома: кефир 1% заморозить, затем отцедить — ещё дешевле магазинного обезжиренного.</p>
+                </div>
+                <div class="advice-item">
+                    <h3>📋 Контроль жиров</h3>
+                    <p>В дни с печенью/сердечками – масло в салаты не добавлять. Консервы промывать от масла и лишней соли.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            План разработан для веса 102 кг. При изменении веса корректируйте количество крупы на ±20 г.<br>
+            ⚠️ Перед применением любых фармакологических препаратов проконсультируйтесь с врачом.
+        </footer>
+    </div>
+
+    <script>
+        // Данные меню по неделям
+        const menuData = {
+            // Неделя 1
+            week1: [
+                { day: "Понедельник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка из 80 г хлопьев на воде + омлет из 3 целых яиц и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка отварная (180 г сырой) + гречка из 100 г сухой крупы + салат из свежей капусты и моркови с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 1.8% (200 г) + 2 ржаных хлебца + 1 яблоко." },
+                    { emoji: "🌙", title: "Ужин", text: "Филе минтая на пару (200 г) + рис из 70 г сухого + тушёные кабачки с морковью (без масла)." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 1.8% (150 г) + 1 ст. л. семян льна." }
+                ]},
+                { day: "Вторник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Запечённые сырники из 200 г творога, 1 яйца и 30 г овсяной муки (без масла) + чай." },
+                    { emoji: "🍽️", title: "Обед", text: "Индейка (филе грудки) запечённая (180 г) + перловка из 80 г сухой крупы + салат из огурцов и помидоров с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 куска ржаного хлеба + грейпфрут." },
+                    { emoji: "🌙", title: "Ужин", text: "Треска запечённая (200 г) + картофель запечённый (150 г) + стручковая фасоль отварная." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Омлет из 4 белков и 1 целого яйца." }
+                ]},
+                { day: "Среда", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + 3 варёных яйца (целиком) + 1 белок дополнительно." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка 180 г + макароны из твёрдых сортов (80 г сухих) + салат из свёклы с чесноком и 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 рисовых хлебца + киви." },
+                    { emoji: "🌙", title: "Ужин", text: "Горбуша консервированная в с/с (150 г, промытая) + гречка из 80 г сухой + овощное рагу без масла." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г с укропом." }
+                ]},
+                { day: "Четверг", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсяноблин (50 г овсяных хлопьев, 2 яйца, 3 белка) без масла + яблочное пюре без сахара." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная печень тушёная (150 г) с луком и морковью + рис (70 г сухой) + салат из капусты с лимонным соком (без масла)." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных хлебца." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай отварной (200 г) + перловка (80 г сухой) + тушёные овощи (кабачок, помидор)." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г + 1 ч. л. семян чиа." }
+                ]},
+                { day: "Пятница", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г на воде + омлет из 3 целых яиц и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Гуляш из соевого текстурата: 80 г сухого замочить, отварить, потушить с томатной пастой, луком + гречка 100 г (сухая) + салат из огурцов с зеленью и 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 1 банан (небольшой)." },
+                    { emoji: "🌙", title: "Ужин", text: "Куриная грудка запечённая (150 г) + рис (70 г) + зелёный горошек." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Омлет из 5 белков + 1 желток." }
+                ]},
+                { day: "Суббота", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Ленивая овсянка (80 г хлопьев, с вечера залитых 200 мл обезжиренного кефира) + 2 варёных яйца." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка 180 г + гречка 100 г + салат из квашеной капусты (без масла)." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных тоста + апельсин." },
+                    { emoji: "🌙", title: "Ужин", text: "Треска запечённая с лимоном (200 г) + картофель 150 г + брокколи на пару." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г." }
+                ]},
+                { day: "Воскресенье", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Яичница из 3 целых яиц и 3 белков (антипригарная сковорода) + 70 г овсянки." },
+                    { emoji: "🍽️", title: "Обед", text: "Суп на курином бульоне (грудка 150 г, капуста, морковь, лук, без картофеля) + 2 ржаных хлебца." },
+                    { emoji: "🥗", title: "Перекус", text: "Творожная запеканка (200 г творога, 2 яйца, сахзам) – порция." },
+                    { emoji: "🌙", title: "Ужин", text: "Филе минтая (200 г) + макароны (70 г) + тушёная капуста с морковью." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Стакан кефира 1% (200 мл) + 1 варёное яйцо." }
+                ]}
+            ],
+            // Неделя 2
+            week2: [
+                { day: "Понедельник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + омлет из 2 целых и 4 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Индейка отварная (180 г) + булгур/пшеничная крупа (80 г сухой) + салат из помидоров, огурцов, салата с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных хлебца + груша." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай запечённый (200 г) + рис (70 г) + зелёная фасоль." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г + 1 ст. л. льна." }
+                ]},
+                { day: "Вторник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Каша из 80 г гречки на воде + омлет из 4 белков и 1 целого яйца." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка 180 г + перловка 100 г + салат из капусты с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 куска ржаного хлеба + яблоко." },
+                    { emoji: "🌙", title: "Ужин", text: "Горбуша консервированная (150 г) + картофель 150 г + рагу из кабачков." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Омлет из 3 белков и 1 желтка." }
+                ]},
+                { day: "Среда", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсяноблин (60 г овсянки, 2 яйца, 3 белка) + ягоды." },
+                    { emoji: "🍽️", title: "Обед", text: "Соевый текстурат (сухой 80 г) в томатном соусе + макароны 80 г + салат из свёклы с чесноком и 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 1 ржаной хлебец + киви." },
+                    { emoji: "🌙", title: "Ужин", text: "Треска отварная (200 г) + гречка 80 г + тушёная капуста." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г." }
+                ]},
+                { day: "Четверг", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + 3 яйца вкрутую (целиком)." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная печень (150 г) тушёная с луком и яблоком + рис 70 г + огуречный салат без масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных тоста." },
+                    { emoji: "🌙", title: "Ужин", text: "Индейка запечённая (150 г) + перловка 80 г + зелёный горошек." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Кефир 1% (200 мл) + 1 варёное яйцо." }
+                ]},
+                { day: "Пятница", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + омлет из 3 целых и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка 180 г + гречка 100 г + салат из помидоров и зелени с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных хлебца + банан." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай на пару (200 г) + рис 70 г + брокколи." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г + льняное семя." }
+                ]},
+                { day: "Суббота", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Сырники из 200 г творога, 1 яйца, 40 г овсянки – запечь + 1 ст. л. сметаны 10%." },
+                    { emoji: "🍽️", title: "Обед", text: "Грудка индейки 180 г + булгур 80 г + салат из капусты с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + яблоко." },
+                    { emoji: "🌙", title: "Ужин", text: "Филе трески 200 г + картофель запечённый 150 г + морковь тушёная." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Белковый омлет (5 белков + 1 желток)." }
+                ]},
+                { day: "Воскресенье", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Каша из 80 г овсянки + 3 варёных яйца + 1 белок." },
+                    { emoji: "🍽️", title: "Обед", text: "Суп из чечевицы (100 г сухой чечевицы, морковь, лук) + куриная грудка отварная 100 г." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 хлебца + грейпфрут." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай 200 г + гречка 80 г + салат из свежих овощей с 1 ч. л. масла." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г." }
+                ]}
+            ],
+            // Неделя 3
+            week3: [
+                { day: "Понедельник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + омлет из 3 целых и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Минтай 200 г отварной + гречка 100 г + салат из морской капусты (без майонеза, без масла)." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных тоста + яблоко." },
+                    { emoji: "🌙", title: "Ужин", text: "Куриная печень 150 г тушёная + рис 70 г + кабачки тушёные." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г + семена льна." }
+                ]},
+                { day: "Вторник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсяноблин (60 г овсянки, 3 яйца, 2 белка)." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка 180 г + перловка 100 г + салат из свёклы с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 хлебца + киви." },
+                    { emoji: "🌙", title: "Ужин", text: "Горбуша консервированная (150 г) + макароны 80 г + овощное рагу." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Омлет из 4 белков + 1 целое яйцо." }
+                ]},
+                { day: "Среда", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + 3 варёных яйца (целых)." },
+                    { emoji: "🍽️", title: "Обед", text: "Треска запечённая (200 г) + картофель 150 г + брокколи + 1 ч. л. масла в салат из огурцов." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных хлебца + груша." },
+                    { emoji: "🌙", title: "Ужин", text: "Индейка (филе грудки) 150 г + гречка 80 г + тушёная капуста." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г." }
+                ]},
+                { day: "Четверг", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Запеканка из 200 г творога, 2 яиц и 30 г манки (или овсяной муки) без сахара." },
+                    { emoji: "🍽️", title: "Обед", text: "Суп рыбный из минтая (200 г филе, лук, морковь, зелень) + 1 картофелина (100 г) + 2 хлебца." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + яблоко." },
+                    { emoji: "🌙", title: "Ужин", text: "Куриная грудка 180 г + рис 70 г + зелёный горошек." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Кефир 1% (200 мл) + 1 варёное яйцо." }
+                ]},
+                { day: "Пятница", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + омлет из 3 целых яиц и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Соевый текстурат (80 г сухой) с томатным соусом + гречка 100 г + салат из капусты и моркови с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных тоста + апельсин." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай 200 г + перловка 80 г + тушёные овощи." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г + семена чиа." }
+                ]},
+                { day: "Суббота", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + 3 яйца всмятку + 1 белок." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная печень 150 г + макароны 80 г + огуречный салат с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных хлебца." },
+                    { emoji: "🌙", title: "Ужин", text: "Треска запечённая (200 г) + картофель 150 г + стручковая фасоль." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Омлет из 5 белков, 1 желтка." }
+                ]},
+                { day: "Воскресенье", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + омлет из 3 яиц и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка 180 г + гречка 100 г + салат из квашеной капусты и моркови (без масла)." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 хлебца + банан." },
+                    { emoji: "🌙", title: "Ужин", text: "Горбуша консервированная 150 г + рис 70 г + зелёный салат с 1 ч. л. масла." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г." }
+                ]}
+            ],
+            // Неделя 4
+            week4: [
+                { day: "Понедельник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + 3 варёных яйца." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная грудка 180 г + чечевица отварная (100 г сухой) + салат из помидоров с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных хлебца + яблоко." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай 200 г + тушёная капуста с морковью (без масла)." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г + льняное семя." }
+                ]},
+                { day: "Вторник", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсяноблин (60 г овсянки, 2 яйца, 4 белка) + ягодный соус." },
+                    { emoji: "🍽️", title: "Обед", text: "Тушёные куриные сердечки (150 г, жир удалить) + гречка 100 г + салат из огурцов с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 тоста + киви." },
+                    { emoji: "🌙", title: "Ужин", text: "Треска 200 г + рис 70 г + брокколи." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Кефир 1% 200 мл + 1 яйцо." }
+                ]},
+                { day: "Среда", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + омлет из 3 целых и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Индейка 180 г + перловка 100 г + салат из свёклы с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 хлебца + груша." },
+                    { emoji: "🌙", title: "Ужин", text: "Горбуша консервированная 150 г + макароны 80 г + рагу из кабачков." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г." }
+                ]},
+                { day: "Четверг", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Каша из 80 г гречки на воде + омлет из 4 белков и 1 целого яйца." },
+                    { emoji: "🍽️", title: "Обед", text: "Куриная печень 150 г + рис 70 г + огуречный салат без масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 хлебца + апельсин." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай 200 г + картофель 150 г + зелёная фасоль." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Омлет из 3 белков + 1 желток." }
+                ]},
+                { day: "Пятница", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + 3 яйца вкрутую." },
+                    { emoji: "🍽️", title: "Обед", text: "Соевый текстурат (80 г сухой) + нут отварной (50 г сухой) или гречка 80 г + салат из капусты с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 ржаных тоста + яблоко." },
+                    { emoji: "🌙", title: "Ужин", text: "Куриная грудка 150 г + рис 70 г + тушёные овощи." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г + семена льна." }
+                ]},
+                { day: "Суббота", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Ленивая овсянка (80 г хлопьев + 200 мл кефира 1%) + 1 яйцо." },
+                    { emoji: "🍽️", title: "Обед", text: "Индейка запечённая 180 г + гречка 100 г + салат из моркови с 1 ч. л. масла." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + 2 хлебца + киви." },
+                    { emoji: "🌙", title: "Ужин", text: "Треска 200 г + картофель 150 г + стручковая фасоль." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Творог 150 г." }
+                ]},
+                { day: "Воскресенье", meals: [
+                    { emoji: "☀️", title: "Завтрак", text: "Овсянка 80 г + омлет из 3 целых яиц и 3 белков." },
+                    { emoji: "🍽️", title: "Обед", text: "Суп с фрикадельками из куриной грудки (150 г) и чечевицей (50 г сухой) + 2 хлебца." },
+                    { emoji: "🥗", title: "Перекус", text: "Творог 200 г + банан." },
+                    { emoji: "🌙", title: "Ужин", text: "Минтай 200 г + перловка 80 г + салат из свежих овощей с 1 ч. л. масла." },
+                    { emoji: "🌜", title: "Поздний ужин", text: "Кефир 1% (200 мл) + 1 яйцо." }
+                ]}
+            ]
+        };
+
+        // Функция для генерации HTML дней из массива
+        function renderDays(weekData) {
+            return weekData.map(day => `
+                <div class="day-card">
+                    <div class="day-title">📅 ${day.day}</div>
+                    ${day.meals.map(m => `
+                        <div class="meal-entry">
+                            <span class="meal-emoji">${m.emoji}</span>
+                            <span class="meal-text"><strong>${m.title}:</strong> ${m.text}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        // Заполняем контейнеры для недель 1-4
+        document.getElementById('week1-grid').innerHTML = renderDays(menuData.week1);
+        document.getElementById('week2-grid').innerHTML = renderDays(menuData.week2);
+        document.getElementById('week3-grid').innerHTML = renderDays(menuData.week3);
+        document.getElementById('week4-grid').innerHTML = renderDays(menuData.week4);
+        // Для повторов 5-8 копируем те же данные
+        document.getElementById('week5-grid').innerHTML = renderDays(menuData.week1);
+        document.getElementById('week6-grid').innerHTML = renderDays(menuData.week2);
+        document.getElementById('week7-grid').innerHTML = renderDays(menuData.week3);
+        document.getElementById('week8-grid').innerHTML = renderDays(menuData.week4);
+
+        // Логика переключения табов
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const panels = document.querySelectorAll('.week-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const week = btn.getAttribute('data-week');
+                // Убираем активный класс со всех кнопок и панелей
+                tabButtons.forEach(b => b.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                // Активируем нужные
+                btn.classList.add('active');
+                const activePanel = document.querySelector(`.week-panel[data-panel="${week}"]`);
+                if (activePanel) activePanel.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
